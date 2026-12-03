@@ -3457,3 +3457,13 @@
 2026-12-02 06:42:01,880 [INFO] All 120 telemetry intervals successfully calculated and buffered.
 2026-12-02 06:42:01,880 [INFO] Flushing full historical payload burst to Aiven cloud broker...
 2026-12-02 06:42:03,598 [INFO] Data injection phase complete. Producer context offline.
+2026-12-03 11:06:38,938 [INFO] Connecting to a secure cloud-managed Aiven Kafka instance...
+2026-12-03 11:06:49,003 [ERROR] Failed to fetch downwind target zone via API. Falling back to default baseline: HTTPSConnectionPool(host='api.open-meteo.com', port=443): Read timed out. (read timeout=10)
+2026-12-03 11:06:49,008 [INFO] Simulating telemetry window: 04:06:49 to 06:06:49
+2026-12-03 11:06:49,010 [INFO] --- [PLUME TRANSIENT INTERCEPT] Vapor breakthrough simulated heading downwind towards NE ---
+2026-12-03 11:06:49,011 [INFO] --- [PLUME TRANSIENT RESOLVED] Vapor concentrations returned to environmental baseline. ---
+2026-12-03 11:06:49,012 [INFO] --- [PLUME TRANSIENT INTERCEPT] Vapor breakthrough simulated heading downwind towards NE ---
+2026-12-03 11:06:49,014 [INFO] --- [PLUME TRANSIENT RESOLVED] Vapor concentrations returned to environmental baseline. ---
+2026-12-03 11:06:49,015 [INFO] All 120 telemetry intervals successfully calculated and buffered.
+2026-12-03 11:06:49,015 [INFO] Flushing full historical payload burst to Aiven cloud broker...
+2026-12-03 11:06:50,652 [INFO] Data injection phase complete. Producer context offline.
