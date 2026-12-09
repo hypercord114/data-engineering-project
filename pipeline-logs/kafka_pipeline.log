@@ -3510,3 +3510,9 @@
 2026-12-08 21:14:28,504 [INFO] All 120 telemetry intervals successfully calculated and buffered.
 2026-12-08 21:14:28,505 [INFO] Flushing full historical payload burst to Aiven cloud broker...
 2026-12-08 21:14:28,821 [INFO] Data injection phase complete. Producer context offline.
+2026-12-09 23:57:23,360 [INFO] Connecting to a secure cloud-managed Aiven Kafka instance...
+2026-12-09 23:57:23,526 [INFO] Meteorological context sync: Wind blowing towards downwind sector NW (105° raw input).
+2026-12-09 23:57:23,562 [INFO] Simulating telemetry window: 16:57:23 to 18:57:23
+2026-12-09 23:57:23,571 [INFO] All 120 telemetry intervals successfully calculated and buffered.
+2026-12-09 23:57:23,571 [INFO] Flushing full historical payload burst to Aiven cloud broker...
+2026-12-09 23:57:24,686 [INFO] Data injection phase complete. Producer context offline.
