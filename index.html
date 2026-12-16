@@ -4,220 +4,108 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Perimeter Air Monitoring Network</title>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns"></script>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen font-sans">
 
     <div class="max-w-7xl mx-auto px-4 py-8">
-        
         <div class="flex flex-col md:flex-row md:items-center md:justify-between border-b border-slate-800 pb-6 mb-8">
             <div>
-                <h1 class="text-3xl font-extrabold tracking-tight bg-gradient-to-r from-sky-400 to-indigo-500 bg-clip-text text-transparent">
+                <h1 class="text-3xl font-extrabold tracking-tight bg-gradient-to-r from-slate-400 to-slate-600 bg-clip-text text-transparent">
                     Perimeter PID Telemetry Network
                 </h1>
-                <p class="text-sm text-slate-400 mt-1">Real-Time Fence-Line Micro-Climate & VOC Ingestion Node</p>
+                <p class="text-sm text-slate-400 mt-1">Status: Initialized / Pending Ingestion</p>
             </div>
-            <div class="mt-4 md:mt-0 text-left md:text-right bg-slate-900 border border-slate-800 px-4 py-2 rounded-lg">
-                <span class="text-xs uppercase font-semibold text-slate-500 block tracking-wider">Shift Date</span>
-                <span class="text-sm font-mono text-indigo-400 font-bold">2026-12-14</span>
+            <div class="bg-slate-900 border border-slate-800 px-4 py-2 rounded-lg">
+                <span class="text-xs uppercase font-semibold text-slate-500 block">Shift Date</span>
+                <span class="text-sm font-mono text-slate-400 font-bold">2026-12-15</span>
             </div>
         </div>
 
-        <div class="mb-4">
-            <h2 class="text-lg font-bold text-slate-300 tracking-tight">Morning Shift Forecast</h2>
-        </div>
+        <div class="mb-4"><h2 class="text-lg font-bold text-slate-300">Morning Shift Forecast</h2></div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
-            <div class="bg-slate-900 p-6 rounded-xl border border-slate-800 shadow-md">
-                <span class="text-xs uppercase tracking-wider text-slate-500 font-semibold">Predicted Shift Temp</span>
-                <div class="text-3xl font-bold mt-1 text-amber-400">47.9°F</div>
-            </div>
-            
-            <div class="bg-slate-900 p-6 rounded-xl border border-slate-800 shadow-md">
-                <span class="text-xs uppercase tracking-wider text-slate-500 font-semibold">Predicted Wind Path</span>
-                <div class="text-3xl font-bold mt-1 text-sky-400">57.0° (ENE)</div>
-                <div class="text-xs text-slate-500 mt-0.5">Downwind Exposure Path: WSW</div>
-            </div>
-            
-            <div class="bg-slate-900 p-6 rounded-xl border border-slate-800 shadow-md">
-                <span class="text-xs uppercase tracking-wider text-slate-500 font-semibold">Predicted Avg Humidity</span>
-                <div class="text-3xl font-bold mt-1 text-indigo-400">92.0%</div>
-            </div>
+            <div class="bg-slate-900 p-6 rounded-xl border border-slate-800"><span class="text-xs uppercase tracking-wider text-slate-500 font-semibold">Predicted Shift Temp</span><div class="text-3xl font-bold mt-1 text-amber-400">37.8°F</div></div>
+            <div class="bg-slate-900 p-6 rounded-xl border border-slate-800"><span class="text-xs uppercase tracking-wider text-slate-500 font-semibold">Predicted Wind Path</span><div class="text-3xl font-bold mt-1 text-sky-400">291.9° (WNW)</div><div class="text-xs text-slate-500 mt-0.5">Downwind Exposure Path: ESE</div></div>
+            <div class="bg-slate-900 p-6 rounded-xl border border-slate-800"><span class="text-xs uppercase tracking-wider text-slate-500 font-semibold">Predicted Avg Humidity</span><div class="text-3xl font-bold mt-1 text-indigo-400">89.0%</div></div>
         </div>
 
-        <div class="mb-6">
-            <h2 class="text-xl font-bold text-slate-200 tracking-tight">Active Sensor Boundary Timelines</h2>
-            <p class="text-xs text-slate-500 mt-0.5">Continuous PID micro-volt log entries mapped across active 07:00 to 17:00 core shift windows</p>
-        </div>
-
+        <div class="mb-6"><h2 class="text-xl font-bold text-slate-200">Active Sensor Boundary Timelines</h2></div>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
-    
-            <div class="bg-slate-900 p-4 rounded-xl border border-slate-800 shadow-sm flex flex-col justify-between">
+            
+            <div class="bg-slate-900 p-4 rounded-xl border border-slate-800 flex flex-col justify-between">
                 <div class="flex items-center justify-between border-b border-slate-800 pb-2 mb-3">
-                    <span class="font-bold text-sm text-slate-200 tracking-wide">Boundary Node: N</span>
-                    <span class="w-2.5 h-2.5 rounded-full shadow-sm" style="background-color: #f87171;"></span>
+                    <span class="font-bold text-sm text-slate-500">Node: N</span>
                 </div>
-                <div class="relative w-full h-44">
-                    <canvas id="chart_N"></canvas>
+                <div class="relative w-full h-44 flex items-center justify-center border-t border-slate-800 mt-2">
+                    <span class="text-slate-700 text-xs italic">Awaiting Telemetry...</span>
                 </div>
             </div>
-        
-            <div class="bg-slate-900 p-4 rounded-xl border border-slate-800 shadow-sm flex flex-col justify-between">
+            <div class="bg-slate-900 p-4 rounded-xl border border-slate-800 flex flex-col justify-between">
                 <div class="flex items-center justify-between border-b border-slate-800 pb-2 mb-3">
-                    <span class="font-bold text-sm text-slate-200 tracking-wide">Boundary Node: NE</span>
-                    <span class="w-2.5 h-2.5 rounded-full shadow-sm" style="background-color: #fb923c;"></span>
+                    <span class="font-bold text-sm text-slate-500">Node: NE</span>
                 </div>
-                <div class="relative w-full h-44">
-                    <canvas id="chart_NE"></canvas>
+                <div class="relative w-full h-44 flex items-center justify-center border-t border-slate-800 mt-2">
+                    <span class="text-slate-700 text-xs italic">Awaiting Telemetry...</span>
                 </div>
             </div>
-        
-            <div class="bg-slate-900 p-4 rounded-xl border border-slate-800 shadow-sm flex flex-col justify-between">
+            <div class="bg-slate-900 p-4 rounded-xl border border-slate-800 flex flex-col justify-between">
                 <div class="flex items-center justify-between border-b border-slate-800 pb-2 mb-3">
-                    <span class="font-bold text-sm text-slate-200 tracking-wide">Boundary Node: E</span>
-                    <span class="w-2.5 h-2.5 rounded-full shadow-sm" style="background-color: #facc15;"></span>
+                    <span class="font-bold text-sm text-slate-500">Node: E</span>
                 </div>
-                <div class="relative w-full h-44">
-                    <canvas id="chart_E"></canvas>
+                <div class="relative w-full h-44 flex items-center justify-center border-t border-slate-800 mt-2">
+                    <span class="text-slate-700 text-xs italic">Awaiting Telemetry...</span>
                 </div>
             </div>
-        
-            <div class="bg-slate-900 p-4 rounded-xl border border-slate-800 shadow-sm flex flex-col justify-between">
+            <div class="bg-slate-900 p-4 rounded-xl border border-slate-800 flex flex-col justify-between">
                 <div class="flex items-center justify-between border-b border-slate-800 pb-2 mb-3">
-                    <span class="font-bold text-sm text-slate-200 tracking-wide">Boundary Node: SE</span>
-                    <span class="w-2.5 h-2.5 rounded-full shadow-sm" style="background-color: #4ade80;"></span>
+                    <span class="font-bold text-sm text-slate-500">Node: SE</span>
                 </div>
-                <div class="relative w-full h-44">
-                    <canvas id="chart_SE"></canvas>
+                <div class="relative w-full h-44 flex items-center justify-center border-t border-slate-800 mt-2">
+                    <span class="text-slate-700 text-xs italic">Awaiting Telemetry...</span>
                 </div>
             </div>
-        
-            <div class="bg-slate-900 p-4 rounded-xl border border-slate-800 shadow-sm flex flex-col justify-between">
+            <div class="bg-slate-900 p-4 rounded-xl border border-slate-800 flex flex-col justify-between">
                 <div class="flex items-center justify-between border-b border-slate-800 pb-2 mb-3">
-                    <span class="font-bold text-sm text-slate-200 tracking-wide">Boundary Node: S</span>
-                    <span class="w-2.5 h-2.5 rounded-full shadow-sm" style="background-color: #2dd4bf;"></span>
+                    <span class="font-bold text-sm text-slate-500">Node: S</span>
                 </div>
-                <div class="relative w-full h-44">
-                    <canvas id="chart_S"></canvas>
+                <div class="relative w-full h-44 flex items-center justify-center border-t border-slate-800 mt-2">
+                    <span class="text-slate-700 text-xs italic">Awaiting Telemetry...</span>
                 </div>
             </div>
-        
-            <div class="bg-slate-900 p-4 rounded-xl border border-slate-800 shadow-sm flex flex-col justify-between">
+            <div class="bg-slate-900 p-4 rounded-xl border border-slate-800 flex flex-col justify-between">
                 <div class="flex items-center justify-between border-b border-slate-800 pb-2 mb-3">
-                    <span class="font-bold text-sm text-slate-200 tracking-wide">Boundary Node: SW</span>
-                    <span class="w-2.5 h-2.5 rounded-full shadow-sm" style="background-color: #38bdf8;"></span>
+                    <span class="font-bold text-sm text-slate-500">Node: SW</span>
                 </div>
-                <div class="relative w-full h-44">
-                    <canvas id="chart_SW"></canvas>
+                <div class="relative w-full h-44 flex items-center justify-center border-t border-slate-800 mt-2">
+                    <span class="text-slate-700 text-xs italic">Awaiting Telemetry...</span>
                 </div>
             </div>
-        
-            <div class="bg-slate-900 p-4 rounded-xl border border-slate-800 shadow-sm flex flex-col justify-between">
+            <div class="bg-slate-900 p-4 rounded-xl border border-slate-800 flex flex-col justify-between">
                 <div class="flex items-center justify-between border-b border-slate-800 pb-2 mb-3">
-                    <span class="font-bold text-sm text-slate-200 tracking-wide">Boundary Node: W</span>
-                    <span class="w-2.5 h-2.5 rounded-full shadow-sm" style="background-color: #818cf8;"></span>
+                    <span class="font-bold text-sm text-slate-500">Node: W</span>
                 </div>
-                <div class="relative w-full h-44">
-                    <canvas id="chart_W"></canvas>
+                <div class="relative w-full h-44 flex items-center justify-center border-t border-slate-800 mt-2">
+                    <span class="text-slate-700 text-xs italic">Awaiting Telemetry...</span>
                 </div>
             </div>
-        
-            <div class="bg-slate-900 p-4 rounded-xl border border-slate-800 shadow-sm flex flex-col justify-between">
+            <div class="bg-slate-900 p-4 rounded-xl border border-slate-800 flex flex-col justify-between">
                 <div class="flex items-center justify-between border-b border-slate-800 pb-2 mb-3">
-                    <span class="font-bold text-sm text-slate-200 tracking-wide">Boundary Node: NW</span>
-                    <span class="w-2.5 h-2.5 rounded-full shadow-sm" style="background-color: #c084fc;"></span>
+                    <span class="font-bold text-sm text-slate-500">Node: NW</span>
                 </div>
-                <div class="relative w-full h-44">
-                    <canvas id="chart_NW"></canvas>
+                <div class="relative w-full h-44 flex items-center justify-center border-t border-slate-800 mt-2">
+                    <span class="text-slate-700 text-xs italic">Awaiting Telemetry...</span>
                 </div>
             </div>
-        
         </div>
 
         <div class="mb-4 border-t border-slate-900 pt-8">
-            <h2 class="text-lg font-bold text-slate-300 tracking-tight">Observed Shift Reality (Verified Meteorological Actuals)</h2>
-            <p class="text-xs text-slate-500 mt-0.5">Aggregated actual parameters parsed directly from high-precision intraday weather observation payloads</p>
+            <h2 class="text-lg font-bold text-slate-300">Observed Shift Reality</h2>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div class="bg-slate-900 p-6 rounded-xl border border-slate-800 shadow-md">
-                <span class="text-xs uppercase tracking-wider text-slate-500 font-semibold">Observed Avg Temp</span>
-                <div class="text-3xl font-bold mt-1 text-emerald-400">37.5°F</div>
-            </div>
-            
-            <div class="bg-slate-900 p-6 rounded-xl border border-slate-800 shadow-md">
-                <span class="text-xs uppercase tracking-wider text-slate-500 font-semibold">Observed Wind Vector</span>
-                <div class="text-3xl font-bold mt-1 text-teal-400">296.7° (WNW)</div>
-                <div class="text-xs text-slate-500 mt-0.5">Verified Exposure Path: ESE</div>
-            </div>
-            
-            <div class="bg-slate-900 p-6 rounded-xl border border-slate-800 shadow-md">
-                <span class="text-xs uppercase tracking-wider text-slate-500 font-semibold">Observed Avg Humidity</span>
-                <div class="text-3xl font-bold mt-1 text-cyan-400">92.0%</div>
-            </div>
+            <div class="bg-slate-900 p-6 rounded-xl border border-slate-800"><span class="text-xs uppercase tracking-wider text-slate-500 font-semibold">Observed Avg Temp</span><div class="text-3xl font-bold mt-1 text-slate-700">--</div></div>
+            <div class="bg-slate-900 p-6 rounded-xl border border-slate-800"><span class="text-xs uppercase tracking-wider text-slate-500 font-semibold">Observed Wind Vector</span><div class="text-3xl font-bold mt-1 text-slate-700">--</div></div>
+            <div class="bg-slate-900 p-6 rounded-xl border border-slate-800"><span class="text-xs uppercase tracking-wider text-slate-500 font-semibold">Observed Avg Humidity</span><div class="text-3xl font-bold mt-1 text-slate-700">--</div></div>
         </div>
-
     </div>
-
-    <script>
-        const telemetryData = {"N": [{"x": "00:00", "y": 64.2}, {"x": "00:01", "y": 64.2}, {"x": "00:02", "y": 64.1}, {"x": "00:03", "y": 64.2}, {"x": "00:04", "y": 63.9}, {"x": "00:05", "y": 64.0}, {"x": "00:06", "y": 63.9}, {"x": "00:07", "y": 63.9}, {"x": "00:08", "y": 63.5}, {"x": "00:09", "y": 63.2}, {"x": "00:10", "y": 63.5}, {"x": "00:11", "y": 63.5}, {"x": "00:12", "y": 63.2}, {"x": "00:13", "y": 63.6}, {"x": "00:14", "y": 63.9}, {"x": "00:15", "y": 64.1}, {"x": "00:16", "y": 64.1}, {"x": "00:17", "y": 64.2}, {"x": "00:18", "y": 64.6}, {"x": "00:19", "y": 64.8}, {"x": "00:20", "y": 64.5}, {"x": "00:21", "y": 64.3}, {"x": "00:22", "y": 64.4}, {"x": "00:23", "y": 64.6}, {"x": "00:24", "y": 64.7}, {"x": "00:25", "y": 64.8}, {"x": "00:26", "y": 65.1}, {"x": "00:27", "y": 64.8}, {"x": "00:28", "y": 64.8}, {"x": "00:29", "y": 65.0}, {"x": "00:30", "y": 65.3}, {"x": "00:31", "y": 75.0}, {"x": "00:32", "y": 64.9}, {"x": "00:33", "y": 64.7}, {"x": "00:34", "y": 75.5}, {"x": "00:35", "y": 64.5}, {"x": "00:36", "y": 74.8}, {"x": "00:37", "y": 64.5}, {"x": "00:38", "y": 64.8}, {"x": "00:39", "y": 74.2}, {"x": "00:40", "y": 72.5}, {"x": "00:41", "y": 64.8}, {"x": "00:42", "y": 64.6}, {"x": "00:43", "y": 64.4}, {"x": "00:44", "y": 78.5}, {"x": "00:45", "y": 64.3}, {"x": "00:46", "y": 64.1}, {"x": "00:47", "y": 76.8}, {"x": "00:48", "y": 74.1}, {"x": "00:49", "y": 78.8}, {"x": "00:50", "y": 63.7}, {"x": "00:51", "y": 63.4}, {"x": "00:52", "y": 63.5}, {"x": "00:53", "y": 63.4}, {"x": "00:54", "y": 63.6}, {"x": "00:55", "y": 63.6}, {"x": "00:56", "y": 63.5}, {"x": "00:57", "y": 63.6}, {"x": "00:58", "y": 63.7}, {"x": "00:59", "y": 63.3}, {"x": "01:00", "y": 63.3}, {"x": "01:01", "y": 63.1}, {"x": "01:02", "y": 63.3}, {"x": "01:03", "y": 77.5}, {"x": "01:04", "y": 77.8}, {"x": "01:05", "y": 63.5}, {"x": "01:06", "y": 63.1}, {"x": "01:07", "y": 71.2}, {"x": "01:08", "y": 63.1}, {"x": "01:09", "y": 62.8}, {"x": "01:10", "y": 62.9}, {"x": "01:11", "y": 68.1}, {"x": "01:12", "y": 62.6}, {"x": "01:13", "y": 75.4}, {"x": "01:14", "y": 75.5}, {"x": "01:15", "y": 62.8}, {"x": "01:16", "y": 62.8}, {"x": "01:17", "y": 62.9}, {"x": "01:18", "y": 63.1}, {"x": "01:19", "y": 75.6}, {"x": "01:20", "y": 74.7}, {"x": "01:21", "y": 71.7}, {"x": "01:22", "y": 63.1}, {"x": "23:23", "y": 64.9}, {"x": "23:24", "y": 64.7}, {"x": "23:25", "y": 64.4}, {"x": "23:26", "y": 64.3}, {"x": "23:27", "y": 64.0}, {"x": "23:28", "y": 64.1}, {"x": "23:29", "y": 64.4}, {"x": "23:30", "y": 64.1}, {"x": "23:31", "y": 63.9}, {"x": "23:32", "y": 64.1}, {"x": "23:33", "y": 64.2}, {"x": "23:34", "y": 63.9}, {"x": "23:35", "y": 63.5}, {"x": "23:36", "y": 63.9}, {"x": "23:37", "y": 63.9}, {"x": "23:38", "y": 63.5}, {"x": "23:39", "y": 63.4}, {"x": "23:40", "y": 63.4}, {"x": "23:41", "y": 63.6}, {"x": "23:42", "y": 63.3}, {"x": "23:43", "y": 63.3}, {"x": "23:44", "y": 63.3}, {"x": "23:45", "y": 63.6}, {"x": "23:46", "y": 69.5}, {"x": "23:47", "y": 69.7}, {"x": "23:48", "y": 63.3}, {"x": "23:49", "y": 69.6}, {"x": "23:50", "y": 77.5}, {"x": "23:51", "y": 71.9}, {"x": "23:52", "y": 63.8}, {"x": "23:53", "y": 63.6}, {"x": "23:54", "y": 63.8}, {"x": "23:55", "y": 63.5}, {"x": "23:56", "y": 76.6}, {"x": "23:57", "y": 64.2}, {"x": "23:58", "y": 77.9}, {"x": "23:59", "y": 75.8}], "NE": [{"x": "00:00", "y": 71.7}, {"x": "00:01", "y": 64.4}, {"x": "00:02", "y": 64.5}, {"x": "00:03", "y": 64.4}, {"x": "00:04", "y": 64.7}, {"x": "00:05", "y": 65.1}, {"x": "00:06", "y": 64.9}, {"x": "00:07", "y": 64.8}, {"x": "00:08", "y": 64.8}, {"x": "00:09", "y": 64.8}, {"x": "00:10", "y": 64.9}, {"x": "00:11", "y": 65.2}, {"x": "00:12", "y": 65.5}, {"x": "00:13", "y": 65.6}, {"x": "00:14", "y": 65.6}, {"x": "00:15", "y": 65.6}, {"x": "00:16", "y": 65.8}, {"x": "00:17", "y": 65.4}, {"x": "00:18", "y": 65.5}, {"x": "00:19", "y": 65.3}, {"x": "00:20", "y": 65.5}, {"x": "00:21", "y": 65.1}, {"x": "00:22", "y": 64.8}, {"x": "00:23", "y": 64.7}, {"x": "00:24", "y": 64.4}, {"x": "00:25", "y": 64.5}, {"x": "00:26", "y": 64.3}, {"x": "00:27", "y": 64.2}, {"x": "00:28", "y": 64.6}, {"x": "00:29", "y": 64.5}, {"x": "00:30", "y": 64.6}, {"x": "00:31", "y": 64.6}, {"x": "00:32", "y": 71.0}, {"x": "00:33", "y": 71.6}, {"x": "00:34", "y": 64.7}, {"x": "00:35", "y": 64.6}, {"x": "00:36", "y": 64.3}, {"x": "00:37", "y": 72.1}, {"x": "00:38", "y": 64.2}, {"x": "00:39", "y": 64.5}, {"x": "00:40", "y": 64.9}, {"x": "00:41", "y": 64.7}, {"x": "00:42", "y": 64.8}, {"x": "00:43", "y": 65.1}, {"x": "00:44", "y": 65.5}, {"x": "00:45", "y": 65.4}, {"x": "00:46", "y": 65.7}, {"x": "00:47", "y": 65.6}, {"x": "00:48", "y": 65.6}, {"x": "00:49", "y": 71.3}, {"x": "00:50", "y": 65.5}, {"x": "00:51", "y": 65.6}, {"x": "00:52", "y": 65.3}, {"x": "00:53", "y": 65.6}, {"x": "00:54", "y": 65.6}, {"x": "00:55", "y": 65.9}, {"x": "00:56", "y": 65.7}, {"x": "00:57", "y": 65.3}, {"x": "00:58", "y": 65.2}, {"x": "00:59", "y": 64.9}, {"x": "01:00", "y": 64.9}, {"x": "01:01", "y": 64.6}, {"x": "01:02", "y": 64.6}, {"x": "01:03", "y": 64.3}, {"x": "01:04", "y": 70.5}, {"x": "01:05", "y": 64.2}, {"x": "01:06", "y": 73.1}, {"x": "01:07", "y": 64.1}, {"x": "01:08", "y": 64.5}, {"x": "01:09", "y": 64.8}, {"x": "01:10", "y": 64.5}, {"x": "01:11", "y": 64.8}, {"x": "01:12", "y": 65.1}, {"x": "01:13", "y": 65.2}, {"x": "01:14", "y": 72.7}, {"x": "01:15", "y": 65.4}, {"x": "01:16", "y": 65.1}, {"x": "01:17", "y": 65.3}, {"x": "01:18", "y": 65.4}, {"x": "01:19", "y": 77.7}, {"x": "01:20", "y": 77.3}, {"x": "01:21", "y": 65.9}, {"x": "01:22", "y": 66.0}, {"x": "23:23", "y": 65.1}, {"x": "23:24", "y": 64.9}, {"x": "23:25", "y": 65.0}, {"x": "23:26", "y": 64.8}, {"x": "23:27", "y": 64.5}, {"x": "23:28", "y": 64.5}, {"x": "23:29", "y": 64.4}, {"x": "23:30", "y": 64.5}, {"x": "23:31", "y": 64.3}, {"x": "23:32", "y": 64.0}, {"x": "23:33", "y": 63.7}, {"x": "23:34", "y": 63.9}, {"x": "23:35", "y": 63.9}, {"x": "23:36", "y": 63.6}, {"x": "23:37", "y": 63.9}, {"x": "23:38", "y": 63.5}, {"x": "23:39", "y": 63.5}, {"x": "23:40", "y": 63.9}, {"x": "23:41", "y": 64.2}, {"x": "23:42", "y": 64.4}, {"x": "23:43", "y": 64.3}, {"x": "23:44", "y": 63.9}, {"x": "23:45", "y": 64.0}, {"x": "23:46", "y": 63.7}, {"x": "23:47", "y": 75.1}, {"x": "23:48", "y": 64.2}, {"x": "23:49", "y": 72.9}, {"x": "23:50", "y": 64.4}, {"x": "23:51", "y": 64.3}, {"x": "23:52", "y": 64.2}, {"x": "23:53", "y": 73.9}, {"x": "23:54", "y": 64.3}, {"x": "23:55", "y": 77.5}, {"x": "23:56", "y": 64.5}, {"x": "23:57", "y": 64.3}, {"x": "23:58", "y": 63.9}, {"x": "23:59", "y": 78.9}], "E": [{"x": "00:00", "y": 129.4}, {"x": "00:01", "y": 188.2}, {"x": "00:02", "y": 149.1}, {"x": "00:03", "y": 64.7}, {"x": "00:04", "y": 64.6}, {"x": "00:05", "y": 64.9}, {"x": "00:06", "y": 64.9}, {"x": "00:07", "y": 65.1}, {"x": "00:08", "y": 65.0}, {"x": "00:09", "y": 65.2}, {"x": "00:10", "y": 65.0}, {"x": "00:11", "y": 65.4}, {"x": "00:12", "y": 65.5}, {"x": "00:13", "y": 65.4}, {"x": "00:14", "y": 65.8}, {"x": "00:15", "y": 66.0}, {"x": "00:16", "y": 65.9}, {"x": "00:17", "y": 66.0}, {"x": "00:18", "y": 65.7}, {"x": "00:19", "y": 66.0}, {"x": "00:20", "y": 66.3}, {"x": "00:21", "y": 66.5}, {"x": "00:22", "y": 66.6}, {"x": "00:23", "y": 66.3}, {"x": "00:24", "y": 66.5}, {"x": "00:25", "y": 66.4}, {"x": "00:26", "y": 66.5}, {"x": "00:27", "y": 66.3}, {"x": "00:28", "y": 66.0}, {"x": "00:29", "y": 66.1}, {"x": "00:30", "y": 164.7}, {"x": "00:31", "y": 136.5}, {"x": "00:32", "y": 117.5}, {"x": "00:33", "y": 142.3}, {"x": "00:34", "y": 171.7}, {"x": "00:35", "y": 126.9}, {"x": "00:36", "y": 123.3}, {"x": "00:37", "y": 123.6}, {"x": "00:38", "y": 120.8}, {"x": "00:39", "y": 155.7}, {"x": "00:40", "y": 136.2}, {"x": "00:41", "y": 149.1}, {"x": "00:42", "y": 118.9}, {"x": "00:43", "y": 124.2}, {"x": "00:44", "y": 122.3}, {"x": "00:45", "y": 113.1}, {"x": "00:46", "y": 125.1}, {"x": "00:47", "y": 137.0}, {"x": "00:48", "y": 112.1}, {"x": "00:49", "y": 145.4}, {"x": "00:50", "y": 114.4}, {"x": "00:51", "y": 65.1}, {"x": "00:52", "y": 65.1}, {"x": "00:53", "y": 65.3}, {"x": "00:54", "y": 65.3}, {"x": "00:55", "y": 65.4}, {"x": "00:56", "y": 65.5}, {"x": "00:57", "y": 65.4}, {"x": "00:58", "y": 129.8}, {"x": "00:59", "y": 193.6}, {"x": "01:00", "y": 130.3}, {"x": "01:01", "y": 140.7}, {"x": "01:02", "y": 110.3}, {"x": "01:03", "y": 157.5}, {"x": "01:04", "y": 111.0}, {"x": "01:05", "y": 145.2}, {"x": "01:06", "y": 113.0}, {"x": "01:07", "y": 131.1}, {"x": "01:08", "y": 143.9}, {"x": "01:09", "y": 130.1}, {"x": "01:10", "y": 129.2}, {"x": "01:11", "y": 149.4}, {"x": "01:12", "y": 158.9}, {"x": "01:13", "y": 129.9}, {"x": "01:14", "y": 140.7}, {"x": "01:15", "y": 115.8}, {"x": "01:16", "y": 127.5}, {"x": "01:17", "y": 149.3}, {"x": "01:18", "y": 114.1}, {"x": "01:19", "y": 184.3}, {"x": "01:20", "y": 133.6}, {"x": "01:21", "y": 131.7}, {"x": "01:22", "y": 161.5}, {"x": "23:23", "y": 64.7}, {"x": "23:24", "y": 64.7}, {"x": "23:25", "y": 64.7}, {"x": "23:26", "y": 64.6}, {"x": "23:27", "y": 64.9}, {"x": "23:28", "y": 65.3}, {"x": "23:29", "y": 65.3}, {"x": "23:30", "y": 65.3}, {"x": "23:31", "y": 65.4}, {"x": "23:32", "y": 65.4}, {"x": "23:33", "y": 65.6}, {"x": "23:34", "y": 65.3}, {"x": "23:35", "y": 65.0}, {"x": "23:36", "y": 65.1}, {"x": "23:37", "y": 65.0}, {"x": "23:38", "y": 64.7}, {"x": "23:39", "y": 65.0}, {"x": "23:40", "y": 64.7}, {"x": "23:41", "y": 65.0}, {"x": "23:42", "y": 65.2}, {"x": "23:43", "y": 116.4}, {"x": "23:44", "y": 115.4}, {"x": "23:45", "y": 119.7}, {"x": "23:46", "y": 127.4}, {"x": "23:47", "y": 114.5}, {"x": "23:48", "y": 133.3}, {"x": "23:49", "y": 120.2}, {"x": "23:50", "y": 126.9}, {"x": "23:51", "y": 180.8}, {"x": "23:52", "y": 163.7}, {"x": "23:53", "y": 117.6}, {"x": "23:54", "y": 113.8}, {"x": "23:55", "y": 127.1}, {"x": "23:56", "y": 151.5}, {"x": "23:57", "y": 144.7}, {"x": "23:58", "y": 141.1}, {"x": "23:59", "y": 158.4}], "SE": [{"x": "00:00", "y": 63.5}, {"x": "00:01", "y": 63.8}, {"x": "00:02", "y": 63.9}, {"x": "00:03", "y": 63.6}, {"x": "00:04", "y": 63.9}, {"x": "00:05", "y": 64.3}, {"x": "00:06", "y": 64.0}, {"x": "00:07", "y": 64.1}, {"x": "00:08", "y": 63.8}, {"x": "00:09", "y": 63.8}, {"x": "00:10", "y": 63.5}, {"x": "00:11", "y": 63.1}, {"x": "00:12", "y": 63.2}, {"x": "00:13", "y": 62.8}, {"x": "00:14", "y": 62.6}, {"x": "00:15", "y": 62.3}, {"x": "00:16", "y": 62.4}, {"x": "00:17", "y": 62.6}, {"x": "00:18", "y": 62.7}, {"x": "00:19", "y": 62.5}, {"x": "00:20", "y": 62.5}, {"x": "00:21", "y": 62.4}, {"x": "00:22", "y": 62.4}, {"x": "00:23", "y": 62.3}, {"x": "00:24", "y": 62.1}, {"x": "00:25", "y": 62.2}, {"x": "00:26", "y": 62.3}, {"x": "00:27", "y": 62.6}, {"x": "00:28", "y": 62.5}, {"x": "00:29", "y": 62.6}, {"x": "00:30", "y": 62.5}, {"x": "00:31", "y": 62.7}, {"x": "00:32", "y": 62.4}, {"x": "00:33", "y": 77.5}, {"x": "00:34", "y": 62.8}, {"x": "00:35", "y": 62.8}, {"x": "00:36", "y": 72.9}, {"x": "00:37", "y": 70.0}, {"x": "00:38", "y": 62.6}, {"x": "00:39", "y": 62.8}, {"x": "00:40", "y": 72.5}, {"x": "00:41", "y": 63.3}, {"x": "00:42", "y": 63.3}, {"x": "00:43", "y": 75.3}, {"x": "00:44", "y": 63.6}, {"x": "00:45", "y": 71.9}, {"x": "00:46", "y": 78.6}, {"x": "00:47", "y": 64.0}, {"x": "00:48", "y": 64.0}, {"x": "00:49", "y": 64.2}, {"x": "00:50", "y": 63.9}, {"x": "00:51", "y": 63.7}, {"x": "00:52", "y": 63.6}, {"x": "00:53", "y": 63.6}, {"x": "00:54", "y": 63.7}, {"x": "00:55", "y": 63.9}, {"x": "00:56", "y": 64.1}, {"x": "00:57", "y": 64.4}, {"x": "00:58", "y": 64.0}, {"x": "00:59", "y": 63.9}, {"x": "01:00", "y": 64.0}, {"x": "01:01", "y": 63.9}, {"x": "01:02", "y": 63.9}, {"x": "01:03", "y": 75.8}, {"x": "01:04", "y": 69.1}, {"x": "01:05", "y": 64.2}, {"x": "01:06", "y": 64.0}, {"x": "01:07", "y": 63.8}, {"x": "01:08", "y": 63.6}, {"x": "01:09", "y": 63.4}, {"x": "01:10", "y": 74.0}, {"x": "01:11", "y": 63.9}, {"x": "01:12", "y": 63.7}, {"x": "01:13", "y": 63.4}, {"x": "01:14", "y": 63.2}, {"x": "01:15", "y": 63.0}, {"x": "01:16", "y": 69.1}, {"x": "01:17", "y": 63.6}, {"x": "01:18", "y": 73.6}, {"x": "01:19", "y": 63.1}, {"x": "01:20", "y": 63.1}, {"x": "01:21", "y": 63.0}, {"x": "01:22", "y": 70.4}, {"x": "23:23", "y": 64.9}, {"x": "23:24", "y": 64.6}, {"x": "23:25", "y": 64.7}, {"x": "23:26", "y": 64.6}, {"x": "23:27", "y": 64.5}, {"x": "23:28", "y": 64.3}, {"x": "23:29", "y": 64.2}, {"x": "23:30", "y": 63.8}, {"x": "23:31", "y": 63.5}, {"x": "23:32", "y": 63.7}, {"x": "23:33", "y": 64.0}, {"x": "23:34", "y": 63.8}, {"x": "23:35", "y": 64.1}, {"x": "23:36", "y": 64.5}, {"x": "23:37", "y": 64.1}, {"x": "23:38", "y": 63.9}, {"x": "23:39", "y": 64.1}, {"x": "23:40", "y": 63.8}, {"x": "23:41", "y": 64.1}, {"x": "23:42", "y": 64.2}, {"x": "23:43", "y": 64.0}, {"x": "23:44", "y": 63.7}, {"x": "23:45", "y": 63.4}, {"x": "23:46", "y": 63.5}, {"x": "23:47", "y": 78.5}, {"x": "23:48", "y": 63.9}, {"x": "23:49", "y": 63.8}, {"x": "23:50", "y": 63.6}, {"x": "23:51", "y": 74.1}, {"x": "23:52", "y": 76.9}, {"x": "23:53", "y": 63.3}, {"x": "23:54", "y": 63.2}, {"x": "23:55", "y": 63.2}, {"x": "23:56", "y": 63.3}, {"x": "23:57", "y": 63.3}, {"x": "23:58", "y": 63.6}, {"x": "23:59", "y": 76.1}], "S": [{"x": "00:00", "y": 61.7}, {"x": "00:01", "y": 62.0}, {"x": "00:02", "y": 62.1}, {"x": "00:03", "y": 62.4}, {"x": "00:04", "y": 62.1}, {"x": "00:05", "y": 62.1}, {"x": "00:06", "y": 61.7}, {"x": "00:07", "y": 61.6}, {"x": "00:08", "y": 61.4}, {"x": "00:09", "y": 61.1}, {"x": "00:10", "y": 61.5}, {"x": "00:11", "y": 61.4}, {"x": "00:12", "y": 61.3}, {"x": "00:13", "y": 61.1}, {"x": "00:14", "y": 61.3}, {"x": "00:15", "y": 61.1}, {"x": "00:16", "y": 61.0}, {"x": "00:17", "y": 60.7}, {"x": "00:18", "y": 61.1}, {"x": "00:19", "y": 61.3}, {"x": "00:20", "y": 61.2}, {"x": "00:21", "y": 61.1}, {"x": "00:22", "y": 61.3}, {"x": "00:23", "y": 61.5}, {"x": "00:24", "y": 61.5}, {"x": "00:25", "y": 61.7}, {"x": "00:26", "y": 61.7}, {"x": "00:27", "y": 61.7}, {"x": "00:28", "y": 61.8}, {"x": "00:29", "y": 62.2}, {"x": "00:30", "y": 62.0}, {"x": "00:31", "y": 62.4}, {"x": "00:32", "y": 62.4}, {"x": "00:33", "y": 62.1}, {"x": "00:34", "y": 61.7}, {"x": "00:35", "y": 61.4}, {"x": "00:36", "y": 72.0}, {"x": "00:37", "y": 61.2}, {"x": "00:38", "y": 61.0}, {"x": "00:39", "y": 61.3}, {"x": "00:40", "y": 74.3}, {"x": "00:41", "y": 73.1}, {"x": "00:42", "y": 61.1}, {"x": "00:43", "y": 61.3}, {"x": "00:44", "y": 61.2}, {"x": "00:45", "y": 61.0}, {"x": "00:46", "y": 60.8}, {"x": "00:47", "y": 61.1}, {"x": "00:48", "y": 74.1}, {"x": "00:49", "y": 74.9}, {"x": "00:50", "y": 61.0}, {"x": "00:51", "y": 61.3}, {"x": "00:52", "y": 61.1}, {"x": "00:53", "y": 60.9}, {"x": "00:54", "y": 61.1}, {"x": "00:55", "y": 60.8}, {"x": "00:56", "y": 60.9}, {"x": "00:57", "y": 60.5}, {"x": "00:58", "y": 60.6}, {"x": "00:59", "y": 60.5}, {"x": "01:00", "y": 60.4}, {"x": "01:01", "y": 65.9}, {"x": "01:02", "y": 60.6}, {"x": "01:03", "y": 70.6}, {"x": "01:04", "y": 60.7}, {"x": "01:05", "y": 61.1}, {"x": "01:06", "y": 66.6}, {"x": "01:07", "y": 60.7}, {"x": "01:08", "y": 72.7}, {"x": "01:09", "y": 61.1}, {"x": "01:10", "y": 70.5}, {"x": "01:11", "y": 60.7}, {"x": "01:12", "y": 74.9}, {"x": "01:13", "y": 60.8}, {"x": "01:14", "y": 60.6}, {"x": "01:15", "y": 60.6}, {"x": "01:16", "y": 67.1}, {"x": "01:17", "y": 60.8}, {"x": "01:18", "y": 60.6}, {"x": "01:19", "y": 60.2}, {"x": "01:20", "y": 74.7}, {"x": "01:21", "y": 60.4}, {"x": "01:22", "y": 60.7}, {"x": "23:23", "y": 64.8}, {"x": "23:24", "y": 64.6}, {"x": "23:25", "y": 64.2}, {"x": "23:26", "y": 63.8}, {"x": "23:27", "y": 63.7}, {"x": "23:28", "y": 63.7}, {"x": "23:29", "y": 63.7}, {"x": "23:30", "y": 63.8}, {"x": "23:31", "y": 63.5}, {"x": "23:32", "y": 63.1}, {"x": "23:33", "y": 62.7}, {"x": "23:34", "y": 62.8}, {"x": "23:35", "y": 62.8}, {"x": "23:36", "y": 62.4}, {"x": "23:37", "y": 62.1}, {"x": "23:38", "y": 62.0}, {"x": "23:39", "y": 61.9}, {"x": "23:40", "y": 61.6}, {"x": "23:41", "y": 61.4}, {"x": "23:42", "y": 61.0}, {"x": "23:43", "y": 74.7}, {"x": "23:44", "y": 61.5}, {"x": "23:45", "y": 61.7}, {"x": "23:46", "y": 61.8}, {"x": "23:47", "y": 61.8}, {"x": "23:48", "y": 61.8}, {"x": "23:49", "y": 61.8}, {"x": "23:50", "y": 62.1}, {"x": "23:51", "y": 61.8}, {"x": "23:52", "y": 62.1}, {"x": "23:53", "y": 72.0}, {"x": "23:54", "y": 69.0}, {"x": "23:55", "y": 73.4}, {"x": "23:56", "y": 61.9}, {"x": "23:57", "y": 69.5}, {"x": "23:58", "y": 62.2}, {"x": "23:59", "y": 62.0}], "SW": [{"x": "00:00", "y": 76.1}, {"x": "00:01", "y": 64.1}, {"x": "00:02", "y": 64.4}, {"x": "00:03", "y": 64.1}, {"x": "00:04", "y": 64.1}, {"x": "00:05", "y": 64.0}, {"x": "00:06", "y": 63.9}, {"x": "00:07", "y": 64.0}, {"x": "00:08", "y": 63.9}, {"x": "00:09", "y": 63.8}, {"x": "00:10", "y": 64.1}, {"x": "00:11", "y": 64.1}, {"x": "00:12", "y": 64.4}, {"x": "00:13", "y": 64.4}, {"x": "00:14", "y": 64.0}, {"x": "00:15", "y": 64.3}, {"x": "00:16", "y": 64.6}, {"x": "00:17", "y": 64.3}, {"x": "00:18", "y": 64.5}, {"x": "00:19", "y": 64.5}, {"x": "00:20", "y": 64.5}, {"x": "00:21", "y": 64.4}, {"x": "00:22", "y": 64.8}, {"x": "00:23", "y": 65.0}, {"x": "00:24", "y": 65.4}, {"x": "00:25", "y": 65.7}, {"x": "00:26", "y": 65.8}, {"x": "00:27", "y": 65.7}, {"x": "00:28", "y": 65.6}, {"x": "00:29", "y": 66.0}, {"x": "00:30", "y": 77.5}, {"x": "00:31", "y": 66.3}, {"x": "00:32", "y": 71.6}, {"x": "00:33", "y": 66.2}, {"x": "00:34", "y": 66.4}, {"x": "00:35", "y": 77.4}, {"x": "00:36", "y": 66.8}, {"x": "00:37", "y": 67.0}, {"x": "00:38", "y": 71.9}, {"x": "00:39", "y": 78.0}, {"x": "00:40", "y": 66.9}, {"x": "00:41", "y": 81.1}, {"x": "00:42", "y": 66.7}, {"x": "00:43", "y": 66.6}, {"x": "00:44", "y": 66.6}, {"x": "00:45", "y": 72.0}, {"x": "00:46", "y": 66.4}, {"x": "00:47", "y": 66.1}, {"x": "00:48", "y": 79.2}, {"x": "00:49", "y": 66.8}, {"x": "00:50", "y": 75.2}, {"x": "00:51", "y": 66.7}, {"x": "00:52", "y": 67.0}, {"x": "00:53", "y": 67.3}, {"x": "00:54", "y": 67.6}, {"x": "00:55", "y": 67.5}, {"x": "00:56", "y": 67.2}, {"x": "00:57", "y": 67.5}, {"x": "00:58", "y": 67.9}, {"x": "00:59", "y": 67.8}, {"x": "01:00", "y": 67.7}, {"x": "01:01", "y": 68.1}, {"x": "01:02", "y": 68.0}, {"x": "01:03", "y": 80.5}, {"x": "01:04", "y": 82.9}, {"x": "01:05", "y": 75.7}, {"x": "01:06", "y": 68.4}, {"x": "01:07", "y": 81.5}, {"x": "01:08", "y": 79.7}, {"x": "01:09", "y": 68.1}, {"x": "01:10", "y": 80.7}, {"x": "01:11", "y": 68.3}, {"x": "01:12", "y": 68.3}, {"x": "01:13", "y": 68.7}, {"x": "01:14", "y": 74.2}, {"x": "01:15", "y": 69.1}, {"x": "01:16", "y": 69.3}, {"x": "01:17", "y": 69.4}, {"x": "01:18", "y": 69.4}, {"x": "01:19", "y": 69.3}, {"x": "01:20", "y": 69.5}, {"x": "01:21", "y": 81.6}, {"x": "01:22", "y": 69.9}, {"x": "23:23", "y": 65.3}, {"x": "23:24", "y": 65.0}, {"x": "23:25", "y": 64.7}, {"x": "23:26", "y": 64.5}, {"x": "23:27", "y": 64.5}, {"x": "23:28", "y": 64.4}, {"x": "23:29", "y": 64.6}, {"x": "23:30", "y": 64.9}, {"x": "23:31", "y": 65.2}, {"x": "23:32", "y": 64.8}, {"x": "23:33", "y": 65.1}, {"x": "23:34", "y": 65.3}, {"x": "23:35", "y": 65.1}, {"x": "23:36", "y": 64.9}, {"x": "23:37", "y": 64.5}, {"x": "23:38", "y": 64.1}, {"x": "23:39", "y": 63.8}, {"x": "23:40", "y": 63.6}, {"x": "23:41", "y": 63.6}, {"x": "23:42", "y": 63.9}, {"x": "23:43", "y": 74.7}, {"x": "23:44", "y": 63.9}, {"x": "23:45", "y": 64.0}, {"x": "23:46", "y": 64.1}, {"x": "23:47", "y": 64.3}, {"x": "23:48", "y": 78.3}, {"x": "23:49", "y": 64.6}, {"x": "23:50", "y": 64.7}, {"x": "23:51", "y": 65.1}, {"x": "23:52", "y": 70.5}, {"x": "23:53", "y": 64.5}, {"x": "23:54", "y": 64.3}, {"x": "23:55", "y": 64.5}, {"x": "23:56", "y": 64.2}, {"x": "23:57", "y": 63.9}, {"x": "23:58", "y": 63.5}, {"x": "23:59", "y": 63.7}], "W": [{"x": "00:00", "y": 63.3}, {"x": "00:01", "y": 63.3}, {"x": "00:02", "y": 63.4}, {"x": "00:03", "y": 63.1}, {"x": "00:04", "y": 63.0}, {"x": "00:05", "y": 62.9}, {"x": "00:06", "y": 63.1}, {"x": "00:07", "y": 62.9}, {"x": "00:08", "y": 63.0}, {"x": "00:09", "y": 63.3}, {"x": "00:10", "y": 63.6}, {"x": "00:11", "y": 63.8}, {"x": "00:12", "y": 64.0}, {"x": "00:13", "y": 64.1}, {"x": "00:14", "y": 64.2}, {"x": "00:15", "y": 64.1}, {"x": "00:16", "y": 63.7}, {"x": "00:17", "y": 63.6}, {"x": "00:18", "y": 63.6}, {"x": "00:19", "y": 63.7}, {"x": "00:20", "y": 63.4}, {"x": "00:21", "y": 63.3}, {"x": "00:22", "y": 63.4}, {"x": "00:23", "y": 63.7}, {"x": "00:24", "y": 63.4}, {"x": "00:25", "y": 63.1}, {"x": "00:26", "y": 62.7}, {"x": "00:27", "y": 62.6}, {"x": "00:28", "y": 62.6}, {"x": "00:29", "y": 62.8}, {"x": "00:30", "y": 62.5}, {"x": "00:31", "y": 62.5}, {"x": "00:32", "y": 76.3}, {"x": "00:33", "y": 75.0}, {"x": "00:34", "y": 62.7}, {"x": "00:35", "y": 62.7}, {"x": "00:36", "y": 70.8}, {"x": "00:37", "y": 75.3}, {"x": "00:38", "y": 75.8}, {"x": "00:39", "y": 63.2}, {"x": "00:40", "y": 63.0}, {"x": "00:41", "y": 76.6}, {"x": "00:42", "y": 62.8}, {"x": "00:43", "y": 62.5}, {"x": "00:44", "y": 62.5}, {"x": "00:45", "y": 62.3}, {"x": "00:46", "y": 67.5}, {"x": "00:47", "y": 62.3}, {"x": "00:48", "y": 62.4}, {"x": "00:49", "y": 73.1}, {"x": "00:50", "y": 75.9}, {"x": "00:51", "y": 62.4}, {"x": "00:52", "y": 62.7}, {"x": "00:53", "y": 62.4}, {"x": "00:54", "y": 62.5}, {"x": "00:55", "y": 62.8}, {"x": "00:56", "y": 63.1}, {"x": "00:57", "y": 63.3}, {"x": "00:58", "y": 71.3}, {"x": "00:59", "y": 63.5}, {"x": "01:00", "y": 77.9}, {"x": "01:01", "y": 63.3}, {"x": "01:02", "y": 63.1}, {"x": "01:03", "y": 62.7}, {"x": "01:04", "y": 62.7}, {"x": "01:05", "y": 63.1}, {"x": "01:06", "y": 63.2}, {"x": "01:07", "y": 62.9}, {"x": "01:08", "y": 62.8}, {"x": "01:09", "y": 62.6}, {"x": "01:10", "y": 62.7}, {"x": "01:11", "y": 62.8}, {"x": "01:12", "y": 62.6}, {"x": "01:13", "y": 62.2}, {"x": "01:14", "y": 62.3}, {"x": "01:15", "y": 62.3}, {"x": "01:16", "y": 69.9}, {"x": "01:17", "y": 62.3}, {"x": "01:18", "y": 62.1}, {"x": "01:19", "y": 62.3}, {"x": "01:20", "y": 72.6}, {"x": "01:21", "y": 71.4}, {"x": "01:22", "y": 73.1}, {"x": "23:23", "y": 65.3}, {"x": "23:24", "y": 65.6}, {"x": "23:25", "y": 65.5}, {"x": "23:26", "y": 65.6}, {"x": "23:27", "y": 65.8}, {"x": "23:28", "y": 65.7}, {"x": "23:29", "y": 65.9}, {"x": "23:30", "y": 66.2}, {"x": "23:31", "y": 66.0}, {"x": "23:32", "y": 66.4}, {"x": "23:33", "y": 66.1}, {"x": "23:34", "y": 66.2}, {"x": "23:35", "y": 66.5}, {"x": "23:36", "y": 66.1}, {"x": "23:37", "y": 65.9}, {"x": "23:38", "y": 65.9}, {"x": "23:39", "y": 65.7}, {"x": "23:40", "y": 65.8}, {"x": "23:41", "y": 65.5}, {"x": "23:42", "y": 65.1}, {"x": "23:43", "y": 65.0}, {"x": "23:44", "y": 64.9}, {"x": "23:45", "y": 78.5}, {"x": "23:46", "y": 64.8}, {"x": "23:47", "y": 71.9}, {"x": "23:48", "y": 64.6}, {"x": "23:49", "y": 64.6}, {"x": "23:50", "y": 75.6}, {"x": "23:51", "y": 64.2}, {"x": "23:52", "y": 63.9}, {"x": "23:53", "y": 74.1}, {"x": "23:54", "y": 63.3}, {"x": "23:55", "y": 72.3}, {"x": "23:56", "y": 75.2}, {"x": "23:57", "y": 71.2}, {"x": "23:58", "y": 63.2}, {"x": "23:59", "y": 63.3}], "NW": [{"x": "00:00", "y": 73.1}, {"x": "00:01", "y": 65.3}, {"x": "00:02", "y": 76.7}, {"x": "00:03", "y": 65.4}, {"x": "00:04", "y": 65.4}, {"x": "00:05", "y": 65.6}, {"x": "00:06", "y": 65.9}, {"x": "00:07", "y": 66.0}, {"x": "00:08", "y": 66.2}, {"x": "00:09", "y": 66.5}, {"x": "00:10", "y": 66.6}, {"x": "00:11", "y": 66.6}, {"x": "00:12", "y": 66.3}, {"x": "00:13", "y": 66.2}, {"x": "00:14", "y": 65.9}, {"x": "00:15", "y": 66.0}, {"x": "00:16", "y": 65.8}, {"x": "00:17", "y": 65.7}, {"x": "00:18", "y": 66.0}, {"x": "00:19", "y": 65.9}, {"x": "00:20", "y": 65.7}, {"x": "00:21", "y": 65.8}, {"x": "00:22", "y": 66.1}, {"x": "00:23", "y": 66.5}, {"x": "00:24", "y": 66.5}, {"x": "00:25", "y": 66.3}, {"x": "00:26", "y": 65.9}, {"x": "00:27", "y": 66.0}, {"x": "00:28", "y": 65.7}, {"x": "00:29", "y": 65.6}, {"x": "00:30", "y": 65.9}, {"x": "00:31", "y": 65.7}, {"x": "00:32", "y": 65.8}, {"x": "00:33", "y": 78.9}, {"x": "00:34", "y": 65.6}, {"x": "00:35", "y": 80.2}, {"x": "00:36", "y": 65.6}, {"x": "00:37", "y": 65.6}, {"x": "00:38", "y": 65.4}, {"x": "00:39", "y": 65.4}, {"x": "00:40", "y": 65.5}, {"x": "00:41", "y": 65.2}, {"x": "00:42", "y": 65.6}, {"x": "00:43", "y": 65.4}, {"x": "00:44", "y": 65.1}, {"x": "00:45", "y": 65.2}, {"x": "00:46", "y": 65.1}, {"x": "00:47", "y": 71.2}, {"x": "00:48", "y": 64.8}, {"x": "00:49", "y": 65.0}, {"x": "00:50", "y": 64.7}, {"x": "00:51", "y": 64.7}, {"x": "00:52", "y": 64.9}, {"x": "00:53", "y": 65.0}, {"x": "00:54", "y": 65.1}, {"x": "00:55", "y": 65.0}, {"x": "00:56", "y": 65.4}, {"x": "00:57", "y": 65.6}, {"x": "00:58", "y": 65.8}, {"x": "00:59", "y": 66.2}, {"x": "01:00", "y": 65.8}, {"x": "01:01", "y": 65.7}, {"x": "01:02", "y": 65.5}, {"x": "01:03", "y": 65.7}, {"x": "01:04", "y": 74.9}, {"x": "01:05", "y": 65.6}, {"x": "01:06", "y": 65.6}, {"x": "01:07", "y": 65.3}, {"x": "01:08", "y": 64.9}, {"x": "01:09", "y": 64.7}, {"x": "01:10", "y": 64.9}, {"x": "01:11", "y": 64.8}, {"x": "01:12", "y": 64.4}, {"x": "01:13", "y": 64.1}, {"x": "01:14", "y": 77.3}, {"x": "01:15", "y": 70.2}, {"x": "01:16", "y": 64.0}, {"x": "01:17", "y": 63.8}, {"x": "01:18", "y": 63.8}, {"x": "01:19", "y": 64.0}, {"x": "01:20", "y": 63.7}, {"x": "01:21", "y": 69.0}, {"x": "01:22", "y": 72.2}, {"x": "23:23", "y": 65.1}, {"x": "23:24", "y": 64.9}, {"x": "23:25", "y": 64.8}, {"x": "23:26", "y": 64.6}, {"x": "23:27", "y": 64.8}, {"x": "23:28", "y": 64.9}, {"x": "23:29", "y": 64.7}, {"x": "23:30", "y": 64.4}, {"x": "23:31", "y": 64.2}, {"x": "23:32", "y": 64.3}, {"x": "23:33", "y": 64.3}, {"x": "23:34", "y": 64.1}, {"x": "23:35", "y": 63.9}, {"x": "23:36", "y": 64.1}, {"x": "23:37", "y": 63.7}, {"x": "23:38", "y": 63.9}, {"x": "23:39", "y": 64.1}, {"x": "23:40", "y": 64.1}, {"x": "23:41", "y": 64.4}, {"x": "23:42", "y": 64.5}, {"x": "23:43", "y": 64.6}, {"x": "23:44", "y": 64.8}, {"x": "23:45", "y": 71.3}, {"x": "23:46", "y": 64.8}, {"x": "23:47", "y": 64.6}, {"x": "23:48", "y": 64.8}, {"x": "23:49", "y": 64.5}, {"x": "23:50", "y": 64.6}, {"x": "23:51", "y": 64.8}, {"x": "23:52", "y": 65.2}, {"x": "23:53", "y": 79.3}, {"x": "23:54", "y": 65.3}, {"x": "23:55", "y": 65.1}, {"x": "23:56", "y": 64.9}, {"x": "23:57", "y": 75.8}, {"x": "23:58", "y": 71.3}, {"x": "23:59", "y": 64.8}]};
-        const nodeColors = {"N": "#f87171", "NE": "#fb923c", "E": "#facc15", "SE": "#4ade80", "S": "#2dd4bf", "SW": "#38bdf8", "W": "#818cf8", "NW": "#c084fc"};
-
-        Object.keys(telemetryData).forEach(node => {
-            const ctx = document.getElementById(`chart_${node}`).getContext('2d');
-            
-            new Chart(ctx, {
-                type: 'line',
-                data: {
-                    datasets: [{
-                        label: `${node} Node Ingestion (ppb)`,
-                        data: telemetryData[node],
-                        borderColor: nodeColors[node],
-                        borderWidth: 2,
-                        pointRadius: 0,
-                        pointHoverRadius: 4,
-                        fill: false,
-                        tension: 0.15
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: {
-                        legend: { display: false },
-                        tooltip: {
-                            mode: 'index',
-                            intersect: false,
-                            backgroundColor: '#1e293b',
-                            titleColor: '#94a3b8',
-                            bodyColor: '#f1f5f9',
-                            borderColor: '#334155',
-                            borderWidth: 1
-                        }
-                    },
-                    scales: {
-                        x: {
-                            type: 'time',
-                            time: {
-                                parser: 'HH:mm',
-                                unit: 'hour',
-                                displayFormats: { hour: 'HH:mm' }
-                            },
-                            min: '07:00',
-                            max: '17:00',
-                            grid: { color: '#1e293b' },
-                            ticks: { color: '#64748b', font: { size: 9 } }
-                        },
-                        y: {
-                            beginAtZero: true,
-                            suggestedMax: 150,
-                            grid: { color: '#1e293b' },
-                            ticks: { color: '#64748b', font: { size: 9 } }
-                        }
-                    }
-                }
-            });
-        });
-    </script>
 </body>
 </html>
