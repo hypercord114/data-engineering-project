@@ -32694,3 +32694,32 @@
 2026-12-24 21:56:12,145 [INFO] Ecosystem indicates data catch-up phase complete.
 2026-12-24 21:56:12,145 [INFO] Draining phase finished. Total payload entries ingested and relationalized: 1920
 2026-12-24 21:56:12,192 [INFO] Ecosystem clean shutdown verified. Runner workspace offline.
+2026-12-25 16:23:04,862 [INFO] Initializing connection parameters to secure cloud infrastructure...
+2026-12-25 16:23:05,925 [INFO] Successfully connected to Neon PostgreSQL. Destination schema verified.
+2026-12-25 16:23:05,928 [INFO] Kafka Consumer Engine Subscribed to Topic: 'intraday_pid_telemetry'. Listening for backlogged message stream...
+2026-12-25 16:24:01,619 [WARNING] [ALARM STAGE] Elevated VOC detected at PID-PERIMETER-E: 175.3 ppb
+2026-12-25 16:24:02,683 [WARNING] [ALARM STAGE] Elevated VOC detected at PID-PERIMETER-E: 145.9 ppb
+2026-12-25 16:24:04,812 [WARNING] [ALARM STAGE] Elevated VOC detected at PID-PERIMETER-E: 196.2 ppb
+2026-12-25 16:24:05,882 [WARNING] [ALARM STAGE] Elevated VOC detected at PID-PERIMETER-E: 125.8 ppb
+2026-12-25 16:24:06,947 [WARNING] [ALARM STAGE] Elevated VOC detected at PID-PERIMETER-E: 148.3 ppb
+2026-12-25 16:24:08,011 [WARNING] [ALARM STAGE] Elevated VOC detected at PID-PERIMETER-E: 126.3 ppb
+2026-12-25 16:24:09,076 [WARNING] [ALARM STAGE] Elevated VOC detected at PID-PERIMETER-E: 155.1 ppb
+2026-12-25 16:24:11,206 [WARNING] [ALARM STAGE] Elevated VOC detected at PID-PERIMETER-E: 127.6 ppb
+2026-12-25 16:24:12,271 [WARNING] [ALARM STAGE] Elevated VOC detected at PID-PERIMETER-E: 176.7 ppb
+2026-12-25 16:24:13,334 [WARNING] [ALARM STAGE] Elevated VOC detected at PID-PERIMETER-E: 148.9 ppb
+2026-12-25 16:24:14,400 [WARNING] [ALARM STAGE] Elevated VOC detected at PID-PERIMETER-E: 125.6 ppb
+2026-12-25 16:24:15,465 [WARNING] [ALARM STAGE] Elevated VOC detected at PID-PERIMETER-E: 174.5 ppb
+2026-12-25 16:24:16,531 [WARNING] [ALARM STAGE] Elevated VOC detected at PID-PERIMETER-E: 135.1 ppb
+2026-12-25 16:24:17,595 [WARNING] [ALARM STAGE] Elevated VOC detected at PID-PERIMETER-E: 134.3 ppb
+2026-12-25 16:24:18,658 [WARNING] [ALARM STAGE] Elevated VOC detected at PID-PERIMETER-E: 139.4 ppb
+2026-12-25 16:24:19,722 [WARNING] [ALARM STAGE] Elevated VOC detected at PID-PERIMETER-E: 171.4 ppb
+2026-12-25 16:24:20,785 [WARNING] [ALARM STAGE] Elevated VOC detected at PID-PERIMETER-E: 122.1 ppb
+2026-12-25 16:24:22,917 [WARNING] [ALARM STAGE] Elevated VOC detected at PID-PERIMETER-E: 135.6 ppb
+2026-12-25 16:24:25,044 [WARNING] [ALARM STAGE] Elevated VOC detected at PID-PERIMETER-E: 132.9 ppb
+2026-12-25 16:24:27,170 [WARNING] [ALARM STAGE] Elevated VOC detected at PID-PERIMETER-E: 137.0 ppb
+2026-12-25 16:24:29,298 [WARNING] [ALARM STAGE] Elevated VOC detected at PID-PERIMETER-E: 142.2 ppb
+2026-12-25 16:24:30,362 [WARNING] [ALARM STAGE] Elevated VOC detected at PID-PERIMETER-E: 135.4 ppb
+2026-12-25 16:25:47,897 [INFO] Topic drain window exceeded. No new data streams observed for 30s.
+2026-12-25 16:25:47,898 [INFO] Ecosystem indicates data catch-up phase complete.
+2026-12-25 16:25:47,898 [INFO] Draining phase finished. Total payload entries ingested and relationalized: 960
+2026-12-25 16:25:47,950 [INFO] Ecosystem clean shutdown verified. Runner workspace offline.
