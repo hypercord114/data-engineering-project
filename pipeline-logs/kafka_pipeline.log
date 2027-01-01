@@ -3755,3 +3755,11 @@
 2026-12-31 17:02:41,769 [INFO] All 120 telemetry intervals successfully calculated and buffered.
 2026-12-31 17:02:41,769 [INFO] Flushing full historical payload burst to Aiven cloud broker...
 2026-12-31 17:02:42,694 [INFO] Data injection phase complete. Producer context offline.
+2027-01-01 17:13:05,233 [INFO] Connecting to a secure cloud-managed Aiven Kafka instance...
+2027-01-01 17:13:05,270 [INFO] Meteorological context sync: Wind blowing towards downwind sector E (265° raw input).
+2027-01-01 17:13:05,272 [INFO] Simulating telemetry window: 10:13:05 to 12:13:05
+2027-01-01 17:13:05,273 [INFO] --- [PLUME TRANSIENT INTERCEPT] Vapor breakthrough simulated heading downwind towards E ---
+2027-01-01 17:13:05,274 [INFO] --- [PLUME TRANSIENT RESOLVED] Vapor concentrations returned to environmental baseline. ---
+2027-01-01 17:13:05,278 [INFO] All 120 telemetry intervals successfully calculated and buffered.
+2027-01-01 17:13:05,278 [INFO] Flushing full historical payload burst to Aiven cloud broker...
+2027-01-01 17:13:06,367 [INFO] Data injection phase complete. Producer context offline.
